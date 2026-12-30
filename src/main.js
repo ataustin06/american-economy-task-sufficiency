@@ -1,4 +1,4 @@
-import Start from './scenes/TaskScene.js?v=20261225-available-income-v1';
+import Start from './scenes/TaskScene.js?v=20261230-cooperation-no-intro-v1';
 
 window.TASK_SETUP = Object.freeze({kind: 'economy', condition: 'sufficiency'});
 

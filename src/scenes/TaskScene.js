@@ -44,7 +44,7 @@ const ECONOMY_PRINCIPLES = [
     {code:'scope', block:'foreignAid', prompt:'Thinking about the American economy as shown in this task, should the U.S. provide foreign aid to help people in other countries meet their basic needs?', options:[{code:'international',title:'Provide foreign aid',detail:'Provide foreign aid, even if this leaves fewer resources in the United States.'},{code:'domestic',title:'Do not provide foreign aid',detail:'Do not provide foreign aid, even if this means more people in other countries cannot meet their basic needs.'}]},
     {code:'empathy', block:'foreignAid', prompt:'When deciding whether to provide foreign aid, which should weigh more heavily?', options:[{code:'guide',title:'Concern for people in other countries.'},{code:'not_guide',title:'The resources people in the United States would have to give up.'}]},
     {code:'paid_leave', prompt:'Should there be a law requiring employers to give workers a few days of paid time off when they need it?', options:[{code:'paid_recovery',title:'Yes, there should be a law requiring employers to give workers a few days of paid time off when they need it.'},{code:'no_paid_recovery',title:'No, there should not be a law requiring employers to give workers a few days of paid time off when they need it.'}]},
-    {code:'strategy', intro:'Most people are cooperative in some situations and competitive in others.', prompt:'When individuals are trying to meet their basic needs under these economic conditions, should they rely more on cooperating or competing with one another?', options:[{code:'cooperate',title:'Rely more on cooperating',detail:'People should rely more on cooperating with one another.'},{code:'compete',title:'Rely more on competing',detail:'People should rely more on competing with one another.'}]}
+    {code:'strategy', prompt:'When individuals are trying to meet their basic needs under these economic conditions, should they rely more on cooperating or competing with one another?', options:[{code:'cooperate',title:'Rely more on cooperating',detail:'People should rely more on cooperating with one another.'},{code:'compete',title:'Rely more on competing',detail:'People should rely more on competing with one another.'}]}
 ];
 
 // Format only the displayed answer, preserving the original value used for data and scoring.
@@ -1038,20 +1038,14 @@ export default class TaskScene extends Phaser.Scene {
         this.gameData.economicPrincipleOrder=order;
         this.showPrinciple(0);
     }
-    showPrinciple(index, strategyIntroComplete=false) {
+    showPrinciple(index) {
         if(index>=this.principleOrder.length){
             if(this.kind==='economy')this.beginTask(3);
             else this.showManipulationCheck();
             return;
         }
         const item=(this.kind==='survival'?SURVIVAL_PRINCIPLES:ECONOMY_PRINCIPLES).find(p=>p.code===this.principleOrder[index]);
-        const separateStrategyIntro=this.kind==='economy'&&item.code==='strategy';
-        if(separateStrategyIntro && !strategyIntroComplete){
-            this.gameData[`introSeen_${item.code}`]=true;
-            this.info('',item.intro,()=>this.showPrinciple(index,true),`principle_intro_${item.code}`);
-            return;
-        }
-        if(item.intro && !separateStrategyIntro && item.block!=='personD' && !this.gameData[`introSeen_${item.code}`]){
+        if(item.intro && item.block!=='personD' && !this.gameData[`introSeen_${item.code}`]){
             this.gameData[`introSeen_${item.code}`]=true;
             this.info('One more situation',item.intro,()=>this.showPrinciple(index),`principle_intro_${item.code}`);
             return;
