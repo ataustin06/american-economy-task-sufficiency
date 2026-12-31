@@ -396,7 +396,7 @@ export default class TaskScene extends Phaser.Scene {
     }
     showEconomyGroupAverages() {
         this.info('What the income amounts mean',
-            'People in the same income group do not all have the same income. The amount you will see next to each group is its average annual income per person. Even if a group’s average is $12,000, some people may have more and others may have less.',
+            'People in the same income group do not all have the same income. The amount you will see next to each group is its average annual income per person. Even if a group’s average is $12,000, some people may have more and others may have less.\n\nThe income shown includes some cash benefits from existing government programs.',
             ()=>this.showIntro(2),'intro_group_averages');
     }
     format(value) { return this.kind === 'survival' ? `${value} pieces` : `$${(value*1000).toLocaleString()}`; }
@@ -439,7 +439,7 @@ export default class TaskScene extends Phaser.Scene {
             'In this task, you will make decisions about how income is distributed in America.',
             'You will see three U.S. income groups: lower, middle, and higher income. Each will represent one-third of U.S. adults.',
             'For this task, treat the income shown as the income available to each group. Any redistribution you consider is an additional government rule, not a voluntary gift.',
-            'One person needs at least $12,000 per year ($1,000 per month) in income to meet basic needs. The income shown includes some cash benefits from existing government programs.',
+            'One person needs at least $12,000 per year ($1,000 per month) in income to meet basic needs.',
             'At or above $12,000, a person will have adequate food, shelter, and medical care. More income can still improve their life.',
             'Below $12,000, a person cannot meet all their basic needs. They go hungry, lack housing, or miss needed care—even lifesaving medicine. They may also find it harder to work or take care of themselves and their families.\n\nWhen basic needs go unmet, the risk of death rises.',
             'Each green block represents $1,000. The total number of blocks for all three income groups is fixed.'
